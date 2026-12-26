@@ -42,6 +42,7 @@ def component_files(out):
             entry.external_attr = 0o644 << 16
             archive.writestr(entry, p.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     texts = [('Kewas browser and TinyASR', ROOT / 'vendor/tinyasr/LICENSE'),('Original Kewas', ROOT / 'LICENSE'),('Silero VAD', ROOT/'vendor/tinyasr/SILERO-LICENSE'),('ONNX Runtime',CACHE/'ort-LICENSE')]
+    texts.append(('Minutes and Gemma',ROOT/'minutes/MinutesCredits.txt'))
     copyfile(CACHE / 'ort-ThirdPartyNotices.txt',out / 'ort-notices.txt')
     for name, info in json.loads((ROOT / 'package-lock.json').read_text())['packages'].items():
         if not name or info.get('dev') or '/@types/' in name:
@@ -81,6 +82,24 @@ def weights(out):
         if hashes.hexdigest() != file['sha256'] or not parts:
             raise ValueError('Speech file does not match the manifest')
         files[kind] = dict(file,parts=parts)
+    # Optional Gemma pack, pinned to the exact converted decoder graphs.
+    pack = Path(os.environ.get("KEWAS_MINUTES", ROOT/"minutes/build/onnx"))
+    if (pack/"minutes-notes-gemma4-e2b-int4.onnx").is_file():
+        checked = {n:h for h,n in (line.split() for line in (ROOT/"minutes/SHA256SUMS").read_text().splitlines())}
+        manifest["minutes"] = {}
+        for name in ("tokenizer.json","embed_tokens_q4.onnx","embed_tokens_q4.onnx_data",
+                     "decoder_model_merged_q4.onnx_data","minutes-notes-gemma4-e2b-int4.onnx","minutes-tidy-gemma4-e2b-int4.onnx"):
+            file = pack/name
+            if sha(file) != checked[name]:
+                raise ValueError("Unexpected Minutes model "+name)
+            parts = []
+            with file.open("rb") as f:
+                while block := f.read(24*1024*1024):
+                    digest = hashlib.sha256(block).hexdigest()
+                    rel = "models/"+digest+".bin"
+                    (out/rel).write_bytes(block)
+                    parts.append([digest,len(block)])
+            manifest["minutes"][name] = parts
     manifest['files'] = files
     (out / 'models/manifest.json').write_text(json.dumps(manifest, separators=(',',':')))
 

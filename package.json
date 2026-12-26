@@ -21,6 +21,7 @@
   },
   "license": "GPL-3.0-or-later",
   "dependencies": {
+    "@huggingface/transformers": "4.3.2",
     "@mediabunny/mp3-encoder": "1.66.8",
     "mediabunny": "1.66.8",
     "onnxruntime-web": "1.24.1",

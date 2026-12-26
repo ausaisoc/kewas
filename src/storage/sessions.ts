@@ -33,6 +33,9 @@ function normalizeRecord(value: unknown): SessionRecord | null {
     kind: row.kind === 'file' ? 'file' : 'live',
     status: (row.status as SessionRecord['status']) || 'ready',
     title: typeof row.title === 'string' && row.title ? row.title : 'Note',
+    location: typeof row.location === 'string' ? row.location : '',
+    liveNotes: Array.isArray(row.liveNotes) ? row.liveNotes.filter(s=>typeof s==='string') : [],
+    wrapUp: typeof row.wrapUp === 'string' ? row.wrapUp : '',
     speakers: Array.isArray(row.speakers)
       ? row.speakers.filter((name): name is string => typeof name === 'string' && Boolean(name.trim())).map((name) => name.trim())
       : [],

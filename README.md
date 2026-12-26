@@ -2,6 +2,12 @@
 
 [Open Kewas](https://aisoc.au/kewas/) to record a note or transcribe an English audio file locally. Listen back, correct the transcript and export a ZIP containing the recording, text and timed captions. Check important words and names against the recording. Editing the text leaves the original caption timings in place.
 
+## Meeting notes
+
+Open **Meeting notes · Transformers.js** to load the optional local models. Enter the title, location and attendees before recording or importing audio. Review name matches before applying them. The model uses these details as spelling hints. It cannot identify voices.
+
+Credit goes to [Praveen](https://github.com/praveenVnktsh) for [Minutes](https://github.com/praveenVnktsh/minutes), [live notes](https://huggingface.co/praveenvnktsh00/minutes-notes-gemma4-e2b) and [wrap-ups](https://huggingface.co/praveenvnktsh00/minutes-tidy-gemma4-e2b). The optional 3.7 GB INT4 pack shares the Gemma 4 E2B base. See [model build instructions and limits](minutes/README.md) to include it in a self-hosted build.
+
 ## Speech recognition
 
 The default engine is [TinyASR by dkaraush](https://github.com/dkaraush/tinyasr). Try the [original demo](https://dkaraush.github.io/tinyasr/web/). Kewas uses the English setting of the INT4 en-ru-uk model and Silero voice activity detection. The two compressed files total about 35 MB. The optional [NVIDIA Parakeet TDT 0.6B v2](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) uses the [ysdede ONNX conversion](https://huggingface.co/ysdede/parakeet-tdt-0.6b-v2-onnx) and downloads about 661 MB. Runtime files are additional.

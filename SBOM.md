@@ -9,6 +9,7 @@ Generated inventory of first-party and vendored components. This is not a compli
 
 ## npm production
 
+- `@huggingface/transformers` 4.3.2
 - `@mediabunny/mp3-encoder` 1.66.8
 - `mediabunny` 1.66.8
 - `onnxruntime-web` 1.24.1

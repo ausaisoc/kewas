@@ -238,7 +238,7 @@ export class KewasApp {
     this.emit();
   }
 
-  async startLive(deviceId?: string, meta?: { title?: string; speakers?: string[] }): Promise<void> {
+  async startLive(deviceId?: string, meta?: { title?: string; location?: string; speakers?: string[] }): Promise<void> {
     if (this.busy || this.liveSession()) return;
     this.busy = true;
     this.emit();
@@ -250,12 +250,13 @@ export class KewasApp {
     }
   }
 
-  private async openMicrophone(deviceId?: string, meta?: { title?: string; speakers?: string[] }): Promise<void> {
+  private async openMicrophone(deviceId?: string, meta?: { title?: string; location?: string; speakers?: string[] }): Promise<void> {
     if (!this.modelReady) throw new Error('Load the local model before recording.');
     if (!this.capabilities?.opfs) throw new Error('OPFS is required to store a two-hour session on this device.');
     await assertQuota(80 * 1024 * 1024);
     const title = meta?.title?.trim() || 'Live recording';
     const session = createSession('live', title, meta?.speakers ?? []);
+    session.location = meta?.location;
     await this.notes.prepare(session, title);
     const micId = deviceId || (await loadModelSettings()).preferredMicId || undefined;
     const sink = this.notes.liveSink(session);
@@ -365,12 +366,14 @@ export class KewasApp {
     return this.sessions.find((s) => s.kind === 'live' && s.status === 'recording');
   }
 
-  async enqueueFile(file: File): Promise<void> {
+  async enqueueFile(file: File, title="", location="", attendees=""): Promise<void> {
     if (!this.modelReady) throw new Error('Set up speech recognition before opening a file.');
     if (this.sessions.some(s => !['ready', 'error'].includes(s.status))) throw new Error('Wait for the current recording to finish.');
     if (file.size > 2 * 1024 * 1024 * 1024) throw new Error('File exceeds the 2 GB browser limit.');
     await assertQuota(file.size + 32 * 1024 * 1024);
-    const session = createSession('file', file.name);
+    const session = createSession('file', file.name,parseSpeakers(attendees));
+    session.location = location;
+    if(title.trim())session.title=title.trim();
     await this.notes.prepare(session, file.name.replace(/\.[^.]+$/, ''));
     session.status = 'decoding';
     this.sessions.unshift(session);
@@ -672,6 +675,12 @@ export class KewasApp {
     void this.process.release(id).catch(() => undefined);
     await deleteSession(id);
     this.emit();
+  }
+
+  updateMeeting(note: SessionRecord, data: Pick<SessionRecord,'liveNotes'|'location'|'wrapUp'>): void {
+    if(!this.sessions.includes(note)) return;
+    Object.assign(note,data);
+    this.saver.schedule(note, EDIT_PERSIST_DELAY_MS);
   }
 
   editTitle(id: string, title: string): void {

@@ -18,3 +18,7 @@ Mediabunny and its MP3 encoder extension are provided under MPL 2.0. MP3 export 
 
 Source archive at ./audio-sources.zip
 ONNX Runtime notices at ./ort-notices.txt
+
+## Optional Minutes models
+
+Thanks to [Praveen](https://github.com/praveenVnktsh) for [Minutes](https://github.com/praveenVnktsh/minutes), the prompt format, [live notes v3](https://huggingface.co/praveenvnktsh00/minutes-notes-gemma4-e2b) and [tidy](https://huggingface.co/praveenvnktsh00/minutes-tidy-gemma4-e2b) adapters. Kewas quantises the adapter projections to INT4 and adds them to the [ONNX Community Gemma 4 E2B IT](https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX) graphs based on Google Gemma. Transformers.js by Hugging Face and ONNX Runtime Web by Microsoft run locally. See [licences](./licences.txt).

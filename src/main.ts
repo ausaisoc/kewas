@@ -1,3 +1,4 @@
+import { MinutesPanel } from './workers/minutes';
 import { readForButton } from './audio/playback';
 import './sw-register';
 import { webCredits } from './copyright';
@@ -12,6 +13,8 @@ if (!rootEl) throw new Error('#app missing');
 const root = rootEl;
 let lastFocus: { id: string; start: number; end: number } | null = null;
 let revealOpenedNote = false;
+const minutes = IS_EXTENSION ? null : new MinutesPanel(app,activeSession);
+let draftLocation = '';
 let draftTitle = '';
 let draftSpeakers = '';
 let playbackUrl: string | null = null;
@@ -174,6 +177,7 @@ function writeStorageNote(): void {
 }
 
 function render(): void {
+  minutes?.tick();
   const live = app.liveSession();
   const active = activeSession();
   if (live && root.querySelector('.is-live') && root.querySelector(`#t-${live.id}`) && root.querySelector('#live-clock') && root.querySelector('.portal')) {
@@ -219,6 +223,7 @@ function render(): void {
           <a class="text-link" href="./config.html">Settings</a>
         </div>
       </header>
+      ${minutes?.html()??''}
 
       ${!app.modelReady && (app.modelBusy || app.modelOffered) ? `
         <section class="set-up" aria-labelledby="speech-title">
@@ -251,9 +256,11 @@ function render(): void {
       </section>
       ${!live && !working ? `
       <section class="next-take" aria-label="Next recording">
-        <label class="field-label" for="next-title">Title for your next note</label>
+        <label class="field-label" for="next-title">Meeting title for the next recording or file</label>
         <input id="next-title" type="text" maxlength="180" placeholder="Untitled recording" value="${escapeHtml(draftTitle)}" />
-        <label class="field-label" for="next-speakers">Speakers (optional)</label>
+        <label class="field-label" for="next-location">Location (optional)</label>
+        <input id="next-location" type="text" maxlength="180" placeholder="Room, city or online" value="${escapeHtml(draftLocation)}" />
+        <label class="field-label" for="next-speakers">Attendees (optional)</label>
         <textarea id="next-speakers" rows="2" maxlength="1024" placeholder="One name per line">${escapeHtml(draftSpeakers)}</textarea>
       </section>
       ` : ''}
@@ -264,7 +271,9 @@ function render(): void {
         <input class="stage-title" id="title-${active.id}" data-title="${active.id}" type="text" maxlength="180" placeholder="Recording title" value="${escapeHtml(active.title)}" />
         <p class="stage-label" id="stage-meta">${escapeHtml(lengthMeta(active.durationSec, transcript))}</p>
         ${active.error ? `<p class="stage-note" role="status">${escapeHtml(active.error)}</p>` : ''}
-        <label class="field-label" for="speakers-${active.id}">Speakers</label>
+        <label class="field-label" for="location-${active.id}">Meeting location</label>
+        <input class="meeting-place" id="location-${active.id}" maxlength="180" data-place="${active.id}" value="${escapeHtml(active.location||'')}" />
+        <label class="field-label" for="speakers-${active.id}">Attendees · one name per line</label>
         <textarea class="speakers-box" id="speakers-${active.id}" data-speakers="${active.id}" rows="2" maxlength="1024" placeholder="One name per line">${escapeHtml((active.speakers || []).join('\n'))}</textarea>
         ` : `<p class="stage-label" id="stage-meta">Transcript</p>`}
         ${finished && active ? `<button class="secondary" data-listen="${active.id}">Listen back</button>` : ''}
@@ -280,6 +289,12 @@ function render(): void {
         </div>
       </section>
 
+      ${minutes && active ? `<section class="meeting-review">
+        <p id="changes"></p><button class="secondary" hidden id="apply-names">Apply matches to transcript</button>
+        <button class="secondary" hidden id="wrap">Generate wrap-up</button>
+        <div id="drafts"></div>
+        <small>AI drafts can be wrong. Check names, figures and decisions against the recording.</small>
+      </section>` : ''}
       <section class="notes-rail" aria-label="History">
         <h2>History</h2>
         ${historyNotes.length
@@ -294,6 +309,7 @@ function render(): void {
       </footer>
     </div>
   `;
+  minutes?.attach();
   if (revealOpenedNote && viewingHistory) {
     lastFocus = null;
     revealOpenedNote = false;
@@ -407,7 +423,7 @@ function bindPortal(): void {
       } else {
         rememberDraft();
         void handle(app.startLive(undefined, {
-          title: draftTitle,
+          title: draftTitle, location:draftLocation,
           speakers: draftSpeakers.split(/\r?\n/).map((name) => name.trim()).filter(Boolean),
         })).then(() => {
           const live = app.liveSession();
@@ -433,6 +449,11 @@ function bindPortal(): void {
   });
   root.addEventListener('input', (event) => {
     const field = event.target;
+    if(field instanceof HTMLInputElement && field.id==='next-location')draftLocation=field.value;
+    if(field instanceof HTMLInputElement && field.dataset.place){
+      const note=activeSession();
+      if(note && note.id===field.dataset.place)app.updateMeeting(note,{location:field.value});
+    }
     if (field instanceof HTMLInputElement && field.id === 'next-title') {
       draftTitle = field.value;
       return;
@@ -450,15 +471,17 @@ function bindPortal(): void {
     }
     if (field instanceof HTMLTextAreaElement && field.dataset.speakers) {
       app.editSpeakers(field.dataset.speakers, field.value);
+      minutes?.paint();
     }
   });
   root.addEventListener('change', (event) => {
     const field = event.target;
     if (field instanceof HTMLTextAreaElement && field.dataset.edit) {
       app.editTranscript(field.dataset.edit, field.value);
+      minutes?.paint();
     }
     if (field instanceof HTMLInputElement && field.id === 'file' && field.files?.[0]) {
-      void handle(app.enqueueFile(field.files[0])).then(() => {
+      void handle(app.enqueueFile(field.files[0],draftTitle,draftLocation,draftSpeakers)).then(() => {
         if (app.sessions[0]?.kind === 'file') {
           openNote(app.sessions[0].id);
           renderFull();

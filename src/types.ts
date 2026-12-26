@@ -63,6 +63,9 @@ export interface SessionRecord {
   status: SessionStatus;
   title: string;
   speakers: string[];
+  location?: string;
+  liveNotes?: string[];
+  wrapUp?: string;
   createdAt: number;
   durationSec: number;
   edited?: boolean;

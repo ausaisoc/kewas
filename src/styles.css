@@ -379,3 +379,10 @@ ul.notes { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--muted); }
 .stage [data-listen] { margin-block:.7rem; }
 .portal .engine { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-block:1.15rem .65rem; font-size:1rem; font-weight:650; color:#244539 }
 .portal .engine select { width:auto; min-height:46px; max-width:100%; padding:.6rem .9rem; border:1px solid #668373; border-radius:.6rem; font:inherit; background:white; color:#163127 }
+.portal .minutes,.meeting-review {margin:1rem 0;padding:1rem 1.2rem;background:#e1ebdd;border-radius:1rem;overflow-wrap:anywhere;color:#193f34}
+.portal .minutes summary {cursor:pointer;font-weight:650}
+.portal .minutes p,.meeting-review p {font-size:.94rem;line-height:1.5;margin:.7rem 0}
+.portal .minutes a {color:inherit;text-decoration:underline}
+.portal .meeting-place,.portal #next-location {color:var(--ink);background:var(--card);border:1px solid #948d81;border-radius:.6rem;padding:.65rem .85rem;width:100%;font:inherit}
+.portal #drafts {white-space:pre-wrap;line-height:1.55;margin:.65rem 0}
+.portal #changes:empty,.portal #drafts:empty,.portal [hidden],.meeting-review:has(#wrap[hidden]):has(#changes:empty):has(#drafts:empty) {display:none}

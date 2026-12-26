@@ -31,7 +31,7 @@ const local = {
       const contents = readFileSync(path,'utf8').replace(/new URL\('([^']+)', import.meta.url\)/g, (_, spec) => {
         const source = resolve(dirname(path),spec);
         if (spec.endsWith('.worker.ts') && spec.includes(extension?'media.worker':'ffmpeg.worker')) return 'undefined';
-        if (extension && spec.endsWith('tiny.worker.js')) return 'undefined';
+        if (extension && (spec.endsWith('tiny.worker.js') || spec.endsWith('minutes.worker.js'))) return 'undefined';
         if (!assets.has(source)) {
           if (!/\.(wasm|mjs)$/.test(spec)) throw Error('Build worker first: '+spec);
           assets.set(source,asset(source,readFileSync(source)));
@@ -40,8 +40,9 @@ const local = {
       });
       return { contents, loader:extname(path).slice(1) };
     });
-    builder.onLoad({filter:/node_modules\/(parakeet\.js|onnxruntime-web)\/.*\.m?js$/}, ({path}) => ({
+    builder.onLoad({filter:/node_modules\/(@huggingface\/transformers|parakeet\.js|onnxruntime-web)\/.*\.m?js$/}, ({path}) => ({
       contents: readFileSync(path,'utf8')
+        .replace('["huggingface.co", "hf.co"]','[]')
         .replace(/https:\/\/cdn\.jsdelivr\.net\/npm\/onnxruntime-web@[^"'`\s]+\/dist\//g,'/kewas/ort/')
         .replace(/https:\/\/(cdn\.jsdelivr\.net|unpkg\.com|huggingface\.co|hf\.co)/g,'')
     }));
@@ -52,7 +53,7 @@ async function bundle(entry, dest) {
     entryPoints:[entry], outfile:out+'/assets/app.js', write:false, bundle:true,
     target:'es2022', format:'esm', platform:'browser', minify:true, define,
     alias:{'parakeet.js/hub':resolve('src/shims/empty-hub.ts')}, plugins:[local],
-    loader:{'.wasm':'file'},assetNames:'[name]-[hash]',publicPath:extension?'/assets/':'/kewas/assets/'
+    loader:{'.wasm':'file','.txt':'text'},assetNames:'[name]-[hash]',publicPath:extension?'/assets/':'/kewas/assets/'
   });
   for (const file of result.outputFiles) {
     if (file.path.endsWith('.wasm')) writeFileSync(file.path,file.contents);
@@ -61,7 +62,7 @@ async function bundle(entry, dest) {
   }
   return assets.get(resolve(entry));
 }
-for (const worker of ['process.worker.ts','asr.worker.ts',...(extension?['ffmpeg.worker.ts']:['tiny-helper.js','tiny.worker.js','media.worker.ts'])]) {
+for (const worker of ['process.worker.ts','asr.worker.ts',...(extension?['ffmpeg.worker.ts']:['minutes.worker.js','tiny-helper.js','tiny.worker.js','media.worker.ts'])]) {
   await bundle('src/workers/'+worker);
 }
 const css = asset('styles.css',readFileSync('src/styles.css'));
