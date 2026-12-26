@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'bun:test';
 import { forgetVerified, isVerified, markVerified, MODEL_VERIFIED_KEY, parseVerified, readVerified } from './verified';
 
 const SHA = 'a'.repeat(64);

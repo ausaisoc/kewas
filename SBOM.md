@@ -19,8 +19,8 @@ Generated inventory of first-party and vendored components. This is not a compli
 - `@types/chrome` ^0.3.0
 - `@types/node` ^22.13.10
 - `typescript` ^5.9.2
-- `vite` ^6.0.0
-- `vitest` ^4.0.18
+- `esbuild` 0.25.12
+- `@types/bun` ^1.3.0
 
 ## WebAssembly core
 

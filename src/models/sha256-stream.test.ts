@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { hashingTransform, Sha256 } from './sha256-stream';
 
 async function subtleHex(data: Uint8Array<ArrayBuffer>): Promise<string> {

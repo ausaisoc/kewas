@@ -1,3 +1,4 @@
+import { readForButton } from './audio/playback';
 import './sw-register';
 import { webCredits } from './copyright';
 import { KewasApp, formatClock } from './app';
@@ -20,13 +21,8 @@ function releaseAudio() {
   playbackUrl = null;
 }
 window.addEventListener('pagehide', releaseAudio);
-async function showPlayer(button: HTMLButtonElement) {
-  const id = button.dataset.listen;
-  if (!id) return;
-  button.disabled = true;
-  try {
-    const audio = await app.playback(id);
-    if (!button.isConnected) return;
+function showPlayer(target: HTMLButtonElement | null) {
+  return readForButton(root, target, id => app.playback(id), (button, audio) => {
     releaseAudio();
     const player = document.createElement('audio');
     player.controls = true;
@@ -34,7 +30,7 @@ async function showPlayer(button: HTMLButtonElement) {
     player.src = playbackUrl = URL.createObjectURL(audio);
     button.replaceWith(player);
     player.focus();
-  } finally { button.disabled = false; }
+  });
 }
 
 app.onChange = render;
@@ -43,9 +39,7 @@ void app.boot().then(render).catch(() => {
   app.modelMessage = 'Kewas needs local storage and WebAssembly. Check browser permissions and reload.';
   renderFull();
 });
-if (import.meta.env.DEV) {
-  (window as Window & { __kewas?: KewasApp }).__kewas = app;
-}
+
 
 function rememberDraft(): void {
   const title = root.querySelector('#next-title') as HTMLInputElement | null;

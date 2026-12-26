@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { FfmpegClient } from './clients';
 
 type Message = { type: string; id: string };

@@ -3,7 +3,12 @@
     "target": "ES2022",
     "useDefineForClassFields": true,
     "module": "ESNext",
-    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable",
+      "WebWorker"
+    ],
     "skipLibCheck": true,
     "moduleResolution": "bundler",
     "isolatedModules": true,
@@ -13,7 +18,15 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noEmit": true,
-    "types": ["vite/client", "node", "chrome"]
+    "types": [
+      "node",
+      "chrome",
+      "bun"
+    ]
   },
-  "include": ["src", "scripts", "extension", "vite.config.ts", "vite.extension.config.ts"]
+  "include": [
+    "src",
+    "scripts",
+    "extension"
+  ]
 }

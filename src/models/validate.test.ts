@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { assertHfRepo, assertHfRevision, parseCustomModelBase } from './validate';
 
 describe('model coordinate validation', () => {

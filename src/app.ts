@@ -101,7 +101,7 @@ export class KewasApp {
       if (this.liveSession()) void this.stopLive();
       void this.saver.flushAll();
     });
-    if (memoryLogEnabled(import.meta.env.DEV, localStorage)) {
+    if (memoryLogEnabled(false, localStorage)) {
       this.stopMemoryLog = startMemorySampler(() => {
         const work = this.liveSession()
           ?? this.sessions.find((s) => s.status === 'transcribing' || s.status === 'decoding' || s.status === 'finalizing');

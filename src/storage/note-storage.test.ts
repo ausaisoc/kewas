@@ -1,16 +1,16 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, mock } from 'bun:test';
 import type { SessionRecord } from '../types';
 
-const folder = vi.hoisted(() => ({
+const folder = ({
   target: 'folder' as 'folder' | 'opfs',
   root: null as FileSystemDirectoryHandle | null,
   appended: [] as string[],
   failAfter: Infinity,
   written: [] as string[],
-}));
-const opfs = vi.hoisted(() => ({ chunks: [] as number[], files: [] as string[] }));
+});
+const opfs = ({ chunks: [] as number[], files: [] as string[] });
 
-vi.mock('./folder', () => ({
+mock.module('./folder', () => ({
   loadStorageTarget: () => folder.target,
   ensureFolderPermission: async () => folder.root,
   sessionFolderName: (title: string, id: string) => `${title}-${id}`,
@@ -27,7 +27,7 @@ vi.mock('./folder', () => ({
   },
 }));
 
-vi.mock('./sessions', () => ({
+mock.module('./sessions', () => ({
   appendEncryptedBlob: async (_id: string, _blob: Blob, index: number) => {
     opfs.chunks.push(index);
   },

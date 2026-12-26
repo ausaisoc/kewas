@@ -12,7 +12,7 @@ Kewas passes 16 kHz mono audio from its Rust ring buffer straight to TinyASR. Pa
 
 ## Build the browser app
 
-Use Node 22 or later, Rust stable, Rust nightly with rust-src, wasm-bindgen 0.2.128 and a recent browser. The threaded build needs a nightly toolchain. The December build used nightly-2026-12-26. The setup step fetches both sets of model files and checks their hashes. Reserve several GB for the toolchains, weights and build output.
+Use Node 22 or later for the local build, Bun 1.4.5 for tests, Python 3.11 or later for packaging, Rust stable, Rust nightly with rust-src, wasm-bindgen 0.2.128 and a recent browser. The threaded build needs a nightly toolchain. The December build used nightly-2026-12-26. The setup step fetches both sets of model files and checks their hashes. Reserve several GB for the toolchains, weights and build output.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -27,7 +27,7 @@ npm run test:all
 npm run dev
 ```
 
-Open http://127.0.0.1:5174/kewas/ for development. Vite serves the unchunked model files in development. The production web package uses verified chunks and an offline cache. Serve it over HTTPS at /kewas/ with the isolation headers in public/_headers. The server needs only GET and HEAD. Do not serve the development directory.
+Open http://127.0.0.1:5174/kewas/ for development. The Rust preview server binds to loopback and serves only the compiled dist directory. Run `npm run preview` to reopen it without rebuilding. The build uses esbuild locally to bundle modules and workers. The web host runs Rust and requires no JavaScript tooling. The production web package uses verified chunks and an offline cache. Serve it over HTTPS at /kewas/ with the isolation headers in public/_headers. The server needs only GET and HEAD. Do not serve the development directory.
 
 To package a production build, set KEWAS_ARTIFACTS to a local directory containing the original lame-3.100.tar.gz source archive, ort-LICENSE and ort-ThirdPartyNotices.txt from ONNX Runtime 1.24.1. Run `python3 -ISB scripts/release.py` with Python 3.11 or newer. The current symlink in that directory points to the packaged site. Only expose the public app files. Keep release.json private.
 

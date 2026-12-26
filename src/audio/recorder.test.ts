@@ -1,7 +1,8 @@
-import { afterEach, expect, it, vi } from 'vitest';
+import { stubGlobal, resetGlobals } from '../test/globals';
+import { afterEach, expect, it } from 'bun:test';
 import { ChunkedRecorder } from './recorder';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => resetGlobals());
 
 it('waits for queued writes including the last chunk before closing the recording', async () => {
   class TestRecorder extends EventTarget {
@@ -16,7 +17,7 @@ it('waits for queued writes including the last chunk before closing the recordin
       this.dispatchEvent(new Event('stop'));
     }
   }
-  vi.stubGlobal('MediaRecorder', TestRecorder);
+  stubGlobal('MediaRecorder', TestRecorder);
   const output: string[] = [];
   let release!: () => void;
   const deferred = new Promise<void>(r => { release = r; });

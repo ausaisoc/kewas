@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { pcm16ToMono, readWavLayout, resampleLinear, wavDurationSec, wavWindowRange } from './wav';
 
 function pcmWav(samples: Int16Array, sampleRate = 16000): ArrayBuffer {

@@ -1,15 +1,16 @@
-import { afterEach, expect, it, vi } from 'vitest';
+import { stubGlobal, resetGlobals } from '../test/globals';
+import { afterEach, expect, it, vi } from 'bun:test';
 import { prepareSpeech, installed } from './browser';
 
 const sha256 = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
 const part = { sha256, bytes: 3, path: 'models/' + sha256 + '.bin' };
 const file = { ...part, path: 'models/speech.onnx', parts: [part], size: 3 };
 
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { resetGlobals(); vi.restoreAllMocks(); });
 
 it('fails before fetching a model part from an unexpected URL', async () => {
   const fetcher = vi.fn();
-  vi.stubGlobal('fetch', fetcher);
+  stubGlobal('fetch', fetcher);
   for (const path of ['models/part.bin','/models/' + sha256 + '.bin', 'file:///models/part.bin', 'models/../part']) {
     await expect(prepareSpeech([{...file, parts:[{...part, path}]}], vi.fn())).rejects.toThrow(/Unexpected/);
   }
@@ -17,16 +18,16 @@ it('fails before fetching a model part from an unexpected URL', async () => {
 });
 
 it('rejects a truncated or substituted response', async () => {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(new Response('ab')).mockResolvedValueOnce(new Response('abd')));
+  stubGlobal('fetch', vi.fn().mockResolvedValueOnce(new Response('ab')).mockResolvedValueOnce(new Response('abd')));
   await expect(prepareSpeech([file], vi.fn())).rejects.toThrow(/Incomplete/);
   await expect(prepareSpeech([file], vi.fn())).rejects.toThrow(/checksum/);
 });
 
 it('rechecks the cache, repairs one damaged part and releases its URL', async () => {
   const fetcher = vi.fn().mockResolvedValueOnce(new Response('abc'));
-  vi.stubGlobal('fetch', fetcher);
+  stubGlobal('fetch', fetcher);
   const cache = { keys: async () => [], match: async () => new Response('bad'), delete: vi.fn().mockResolvedValue(true), put: vi.fn().mockResolvedValue(undefined) };
-  vi.stubGlobal('caches', { open: async () => cache });
+  stubGlobal('caches', { open: async () => cache });
   expect(await installed([file])).toBe(false);
   const revoke = vi.spyOn(URL, 'revokeObjectURL');
   const progress = vi.fn();

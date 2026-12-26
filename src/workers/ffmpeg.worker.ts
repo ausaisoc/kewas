@@ -20,7 +20,7 @@ async function ensureLoaded(): Promise<FfmpegModule> {
   if (ffmpeg && loaded) return ffmpeg;
   const jsUrl = absolutePublicUrl('ffmpeg/ffmpeg-core.js');
   const wasmUrl = absolutePublicUrl('ffmpeg/ffmpeg-core.wasm');
-  const coreMod = await import(/* @vite-ignore */ jsUrl) as {
+  const coreMod = await import(jsUrl) as {
     default?: (opts: unknown) => Promise<FfmpegModule>;
     createFFmpegCore?: (opts: unknown) => Promise<FfmpegModule>;
   };

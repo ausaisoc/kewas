@@ -1,10 +1,10 @@
 if (
   'serviceWorker' in navigator &&
   location.protocol !== 'chrome-extension:' &&
-  !import.meta.env.DEV
+  location.host !== '127.0.0.1:5174'
 ) {
   window.addEventListener('load', () => {
-    const scope = import.meta.env.BASE_URL || '/kewas/';
+    const scope = '/kewas/';
     navigator.serviceWorker.register(`${scope}sw.js`, { scope }).catch(() => undefined);
   });
 }

@@ -96,10 +96,10 @@ function create(make, lang) {
   if (!p) throw new Error(e || "could not start recognition");
   return p;
 }
-import one from '../generated/tiny/tinyasr.wasm?url';
-import fast from '../generated/tiny/tinyasr-relaxed.wasm?url';
-import multi from '../generated/tiny/tinyasr-mt.wasm?url';
-import multiFast from '../generated/tiny/tinyasr-mt-relaxed.wasm?url';
+import one from '../generated/tiny/tinyasr.wasm';
+import fast from '../generated/tiny/tinyasr-relaxed.wasm';
+import multi from '../generated/tiny/tinyasr-mt.wasm';
+import multiFast from '../generated/tiny/tinyasr-mt-relaxed.wasm';
 import {absolutePublicUrl} from '../origin';
 
 async function read(url, gzip = false) {

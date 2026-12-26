@@ -20,13 +20,13 @@ export function installNetworkGuard(): void {
   (window as Window & { __kewasGuard?: boolean }).__kewasGuard = true;
   const origin = location.origin;
   const originalFetch = window.fetch.bind(window);
-  window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
+  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
     const url = resolveUrl(input);
     if (!isSameOriginUrl(url, origin)) {
       return Promise.reject(new Error(`Blocked cross-origin request: ${url}`));
     }
     return originalFetch(input, init);
-  };
+  }) as typeof window.fetch;
   const originalOpen = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, method: string, url: string | URL, async?: boolean, username?: string | null, password?: string | null) {
     if (!isSameOriginUrl(String(url), origin)) {

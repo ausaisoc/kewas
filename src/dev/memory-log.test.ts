@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'bun:test';
 import { MEMORY_LOG_FLAG, memoryLogEnabled, startMemorySampler } from './memory-log';
 
 describe('memory log', () => {
@@ -22,11 +22,11 @@ describe('memory log', () => {
     vi.spyOn(console, 'info').mockImplementation(() => undefined);
     let work: { id: string; kind: string; durationSec: number } | null = null;
     const stop = startMemorySampler(() => work, 1000);
-    await vi.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTime(1000);
     work = { id: 'live-1', kind: 'live', durationSec: 61.4 };
-    await vi.advanceTimersByTimeAsync(2000);
+    await vi.advanceTimersByTime(2000);
     stop();
-    await vi.advanceTimersByTimeAsync(5000);
+    await vi.advanceTimersByTime(5000);
     const samples = (globalThis as { __kewasMemory?: Array<{ durationSec: number; bytes: number }> }).__kewasMemory!;
     expect(samples).toHaveLength(2);
     expect(samples[0]).toMatchObject({ durationSec: 61, bytes: 64 * 1048576 });

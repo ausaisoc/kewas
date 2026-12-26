@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { buildZip, crc32 } from '../export/zip';
 
 describe('crc32 and zip', () => {

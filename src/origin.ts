@@ -4,13 +4,13 @@ function isAbsoluteUrl(path: string): boolean {
 
 export function publicUrl(path: string): string {
   if (isAbsoluteUrl(path)) return path;
-  const raw = import.meta.env.BASE_URL || '/kewas/';
+  const raw = (typeof __KEWAS_EXTENSION__ !== 'undefined' && __KEWAS_EXTENSION__ ? '/' : '/kewas/');
   const base = raw.endsWith('/') ? raw : `${raw}/`;
   const normalized = path.replace(/^\/+/, '');
   return `${base}${normalized}`;
 }
 
-/** Absolute same-origin URL. Vite cannot `import()` files from `/public`. */
+/** Absolute same-origin URL. Resolve against the app root, including inside workers. */
 export function absolutePublicUrl(path: string): string {
   if (isAbsoluteUrl(path)) return path;
   const rel = publicUrl(path);
@@ -21,7 +21,7 @@ export function absolutePublicUrl(path: string): string {
 
 export async function fetchSameOrigin(path: string): Promise<Response> {
   const url = publicUrl(path);
-  const base = import.meta.env.BASE_URL || '/kewas/';
+  const base = (typeof __KEWAS_EXTENSION__ !== 'undefined' && __KEWAS_EXTENSION__ ? '/' : '/kewas/');
   if (!url.startsWith(base) && !url.startsWith(location.origin)) {
     throw new Error(`Blocked non-origin fetch: ${url}`);
   }

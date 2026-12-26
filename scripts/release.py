@@ -130,4 +130,7 @@ def main():
         print(revision, sum(p.stat().st_size for p in location.rglob('*') if p.is_file()), 'bytes')
 
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--preview']:
+        weights(DIST)
+    else:
+        main()

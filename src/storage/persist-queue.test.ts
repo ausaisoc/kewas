@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'bun:test';
 import { PersistQueue } from './persist-queue';
 
 type Row = { id: string; n: number };
@@ -12,10 +12,10 @@ describe('PersistQueue', () => {
     const queue = new PersistQueue<Row>(async (row) => { writes.push({ ...row }); }, 5000);
     for (let n = 1; n <= 20; n++) {
       queue.schedule({ id: 'a', n });
-      await vi.advanceTimersByTimeAsync(480);
+      await vi.advanceTimersByTime(480);
     }
     expect(writes.map((row) => row.n)).toEqual([11]);
-    await vi.advanceTimersByTimeAsync(5000);
+    await vi.advanceTimersByTime(5000);
     expect(writes.map((row) => row.n)).toEqual([11, 20]);
     expect(queue.size).toBe(0);
   });
@@ -26,7 +26,7 @@ describe('PersistQueue', () => {
     queue.schedule({ id: 'a', n: 1 });
     queue.schedule({ id: 'a', n: 2 });
     await queue.now({ id: 'a', n: 3 });
-    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTime(10_000);
     expect(write.mock.calls.map(([row]) => row.n)).toEqual([3]);
   });
 
@@ -37,7 +37,7 @@ describe('PersistQueue', () => {
     queue.schedule({ id: 'b', n: 2 });
     await queue.flushAll();
     expect(write.mock.calls.map(([row]) => row.id).sort()).toEqual(['a', 'b']);
-    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTime(10_000);
     expect(write).toHaveBeenCalledTimes(2);
   });
 
@@ -46,7 +46,7 @@ describe('PersistQueue', () => {
     const queue = new PersistQueue<Row>(write, 5000);
     queue.schedule({ id: 'a', n: 1 });
     queue.cancel('a');
-    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTime(10_000);
     expect(write).not.toHaveBeenCalled();
   });
 });

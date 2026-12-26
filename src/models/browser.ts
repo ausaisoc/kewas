@@ -58,11 +58,7 @@ export async function prepareSpeech(files: PartFile[], onProgress: (received: nu
   let received = 0;
   try {
     for (const file of files) {
-      if (!file.parts?.length) {
-        if (!import.meta.env.DEV || !/^models\/[\w.-]+$/.test(file.path)) throw new Error('Speech files are missing. Reload this page.');
-        paths.push(file.path);
-        continue;
-      }
+      if (!file.parts?.length) throw new Error('Speech files are missing. Reload this page.');
       const pieces: Blob[] = [];
       // Bound peak memory while overlapping downloads, hashing and disk IO.
       for (let i = 0; i < file.parts.length; i += 3) {

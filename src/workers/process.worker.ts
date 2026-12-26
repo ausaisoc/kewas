@@ -1,6 +1,6 @@
 /**
  * Kewas process worker — hosts the Rust/WASM audio pipeline.
- * Glue JS is imported from src/generated (Vite cannot import `/public` files).
+ * Glue JS is imported from src/generated.
  */
 import type { MergerDelta, MergerSnapshot, SentenceCue } from '../types';
 
