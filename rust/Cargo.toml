@@ -1,0 +1,23 @@
+[package]
+name = "kewas-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Dependency-light audio, VAD, windowing, merger, and scheduler core for Kewas"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["wasm"]
+wasm = ["dep:wasm-bindgen"]
+
+[dependencies]
+wasm-bindgen = { version = "=0.2.128", optional = true }
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
+panic = "abort"

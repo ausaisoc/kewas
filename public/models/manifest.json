@@ -1,0 +1,36 @@
+{
+  "modelId": "parakeet-tdt-0.6b-v2",
+  "revision": "db4a768f5795e0f508187a34241fbeeef6ebb0d3",
+  "repo": "ysdede/parakeet-tdt-0.6b-v2-onnx",
+  "attribution": "NVIDIA Parakeet TDT 0.6B v2, CC-BY-4.0. Converted ONNX weights via parakeet.js / ysdede.",
+  "files": {
+    "encoder_int8": {
+      "path": "models/encoder-model.int8.onnx",
+      "sha256": "3e0581fda6ab843888b51e56d7ee78b6d5bc3237ec113af1f732d1d5286aa155"
+    },
+    "decoder_int8": {
+      "path": "models/decoder_joint-model.int8.onnx",
+      "sha256": "a449f49acd68979d418651dd2dcb737cc0f1bf0225e009e29ee326354edbf7d3"
+    },
+    "encoder_fp16": {
+      "path": "models/encoder-model.fp16.onnx",
+      "sha256": "ad8bb0acaec339c32ffbdedb869bd60f7103d0f6c00e56c7a2c2ab57df7462a2"
+    },
+    "decoder_fp16": {
+      "path": "models/decoder_joint-model.fp16.onnx",
+      "sha256": "0d2010c41e0e77b7af04a038f795fbbe907baf7c174217e786c80e4cd7fc134d"
+    },
+    "tokenizer": {
+      "path": "models/vocab.txt",
+      "sha256": "d5b4ca312b07f10cc89b6ff1f500201b5bd826dc3f9500c115caeb36c0b10831"
+    },
+    "tiny": {
+      "path": "models/en-ru-uk.tzf.gz",
+      "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53"
+    },
+    "vad": {
+      "path": "models/silero_vad.onnx.gz",
+      "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
+    }
+  }
+}

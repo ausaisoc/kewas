@@ -1,0 +1,36 @@
+{
+  "name": "kewas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kewas browser recorder with on-device English transcription",
+  "type": "module",
+  "scripts": {
+    "build:tiny": "bash scripts/tiny.sh",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "copy-ort": "node scripts/copy-ort.mjs",
+    "sbom": "node scripts/sbom.mjs",
+    "build": "npm run copy-ort && npm run build:wasm && vite build && npm run sbom",
+    "dev": "npm run copy-ort && npm run build:wasm && vite",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:rust": "cargo test --locked --manifest-path rust/Cargo.toml",
+    "test:all": "npm run test:rust && node --test scripts/assets.test.mjs && npm test && npm run scan:urls",
+    "scan:urls": "node scripts/scan-urls.mjs",
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@mediabunny/mp3-encoder": "1.66.8",
+    "mediabunny": "1.66.8",
+    "onnxruntime-web": "1.24.1",
+    "parakeet.js": "1.4.4"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.0",
+    "@types/node": "^22.13.10",
+    "typescript": "^5.9.2",
+    "vite": "^6.0.0",
+    "vitest": "^4.0.18"
+  }
+}

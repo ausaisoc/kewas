@@ -1,0 +1,33 @@
+node_modules/
+dist/
+dist-extension/
+kewas-extension.zip
+extension/icons/*.png
+coverage/
+target/
+*.tsbuildinfo
+
+# Generated wasm-bindgen JS is produced at build time.
+public/wasm/core/
+public/wasm/core-simd/
+!public/wasm/.gitkeep
+src/generated/wasm/core/
+src/generated/wasm/core-simd/
+!src/generated/wasm/.gitkeep
+src/generated/ort/
+src/generated/ffmpeg/
+
+# Large pinned runtime assets are fetched locally via npm scripts, never at runtime.
+public/models/**
+!public/models/.gitkeep
+!public/models/manifest.json
+public/ffmpeg/**
+!public/ffmpeg/.gitkeep
+!public/ffmpeg/README.md
+public/audio/mp3-worker.js
+public/ort/**
+!public/ort/.gitkeep
+public/wasm/ten_vad.wasm
+src/generated/tiny/
+vendor/tinyasr/web/*.wasm
+vendor/tinyasr/web/rebuild.sh

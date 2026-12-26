@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; connect-src 'self' blob:; media-src blob:; font-src 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="description" content="Kewas configuration. Choose the microphone and where speech model weights are loaded from." />
+    <meta name="theme-color" content="#1f2a24" />
+    <title>Kewas — config</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="config"></div>
+    <script type="module" src="./src/config.ts"></script>
+  </body>
+</html>

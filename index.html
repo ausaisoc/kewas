@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; connect-src 'self' blob:; media-src blob:; font-src 'self'; img-src 'self' data:; object-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Kewas voice notes run in the browser. Audio and transcripts stay on this device." />
+    <meta name="theme-color" content="#1f2a24" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Kewas | Browser voice recorder and live transcription</title>
+    <link rel="canonical" href="https://evanmorrison.com.au/kewas/" />
+    <meta name="keywords" content="Kewas, browser voice recorder, on-device transcription, voice notes" />
+    <meta property="og:title" content="Kewas | Browser voice recorder and live transcription" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://evanmorrison.com.au/kewas/" />
+    <meta property="og:description" content="Record English voice notes and export a transcript on your own device." />
+    <meta property="og:image" content="https://evanmorrison.com.au/assets/horizon.03862250c35bca86.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kewas | Browser voice recorder and live transcription" />
+    <meta name="twitter:description" content="Record English voice notes and export a transcript on your own device." />
+    <meta name="twitter:image" content="https://evanmorrison.com.au/assets/horizon.03862250c35bca86.jpg" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","@id":"https://evanmorrison.com.au/kewas/#app",
+       "name":"Kewas","url":"https://evanmorrison.com.au/kewas/","isAccessibleForFree":true,
+       "description":"Record and transcribe English voice notes in the browser on your own device.",
+       "applicationCategory":"ProductivityApplication","operatingSystem":"Desktop web browser",
+       "isPartOf":{"@type":"WebSite","url":"https://evanmorrison.com.au/"}}
+    </script>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+        <h1>Kewas voice recorder</h1>
+        <p>Record English voice notes in a desktop browser. The speech model runs on your device. You can review the transcript and export it with your audio.</p>
+        <noscript>Enable JavaScript to use the recorder.</noscript>
+        <a href="https://evanmorrison.com.au/writing/signals-that-matter/">Read about voice notes and local transcription</a>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
